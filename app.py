@@ -55,6 +55,19 @@ with app.app_context():
         db.session.commit()
 
         print("Фильмы успешно загружены!")
+    for movie in Movie.query.all():
+        filename = f"{movie.id}.jpg"
+        poster_path = os.path.join(
+            os.path.dirname(__file__),
+            "static",
+            "posters",
+            filename
+        )
+
+        if os.path.isfile(poster_path):
+            movie.poster = f"posters/{filename}"
+
+    db.session.commit()
 
 
 @app.route("/")
