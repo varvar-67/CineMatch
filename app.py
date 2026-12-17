@@ -1,4 +1,6 @@
 from services.recommendation import get_recommendations
+import os
+import pandas as pd
 from flask import Flask, render_template, request, redirect, url_for, flash
 from flask_login import (
     LoginManager,
@@ -29,6 +31,30 @@ def load_user(user_id):
 
 with app.app_context():
     db.create_all()
+
+    if Movie.query.count() == 0:
+        csv_path = os.path.join(
+            os.path.dirname(__file__),
+            "data",
+            "movies.csv"
+        )
+
+        movies_df = pd.read_csv(csv_path)
+
+        for _, row in movies_df.iterrows():
+            movie = Movie(
+                id=int(row["movieId"]),
+                title=row["title"],
+                genres=row["genres"],
+                description="",
+                poster=""
+            )
+
+            db.session.add(movie)
+
+        db.session.commit()
+
+        print("Фильмы успешно загружены!")
 
 
 @app.route("/")
