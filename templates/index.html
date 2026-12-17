@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Главная — CineMatch{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="subtitle">ТВОЙ ПЕРСОНАЛЬНЫЙ КИНОМИР</p>
+
+        <h1>Найди фильм,<br>который попадёт<br>в самое настроение.</h1>
+
+        <p class="hero-description">
+            CineMatch подбирает фильмы на основе твоих предпочтений,
+            жанров и оценок.
+        </p>
+
+        <a href="/catalog" class="button">Смотреть каталог</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Почему CineMatch?</h2>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Персональный подбор</h3>
+            <p>Получай рекомендации с учётом своих предпочтений.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Твой рейтинг</h3>
+            <p>Оценивай фильмы и формируй собственную коллекцию.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Избранное</h3>
+            <p>Сохраняй фильмы, которые хочешь посмотреть позже.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

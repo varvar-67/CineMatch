@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Мой профиль — CineMatch{% endblock %}
+
+{% block content %}
+<section class="profile-section">
+
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {{ current_user.username[0]|upper }}
+        </div>
+
+        <div class="profile-user-info">
+            <p class="profile-subtitle">ЛИЧНЫЙ КАБИНЕТ</p>
+            <h1>{{ current_user.username }}</h1>
+            <p class="profile-email">{{ current_user.email }}</p>
+        </div>
+    </div>
+
+    <div class="profile-stats">
+
+        <div class="profile-stat">
+            <div class="profile-stat-icon">★</div>
+            <span>{{ ratings_count }}</span>
+            <p>Оценено фильмов</p>
+        </div>
+
+        <div class="profile-stat">
+            <div class="profile-stat-icon">♥</div>
+            <span>{{ favorites_count }}</span>
+            <p>В избранном</p>
+        </div>
+
+    </div>
+
+    <div class="profile-actions">
+
+        <a href="{{ url_for('catalog') }}" class="profile-button profile-catalog-button">
+            Перейти в каталог
+        </a>
+
+        <a href="{{ url_for('favorites') }}" class="profile-button profile-favorites-button">
+            Моё избранное ♥
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="profile-logout-button">
+            Выйти из аккаунта
+        </a>
+
+    </div>
+
+</section>
+{% endblock %}

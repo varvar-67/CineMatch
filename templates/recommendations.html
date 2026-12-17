@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Персональные рекомендации — CineMatch{% endblock %}
+
+{% block content %}
+<section class="recommendations-section">
+
+    <div class="recommendations-header">
+        <p class="recommendations-subtitle">ПОДБОР ДЛЯ ТЕБЯ</p>
+        <h1>Персональные рекомендации</h1>
+        <p>Фильмы, подобранные на основе твоих оценок.</p>
+    </div>
+
+    {% if movies %}
+        <div class="movie-grid">
+            {% for movie in movies %}
+                <a href="{{ url_for('movie', movie_id=movie.id) }}"
+                   class="movie-card">
+
+                    <div class="movie-poster">
+                        {% if movie.poster %}
+                            <img src="{{ url_for('static', filename=movie.poster) }}"
+                                 alt="{{ movie.title }}">
+                        {% else %}
+                            <div class="poster-placeholder">CINEMATCH</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="movie-card-info">
+                        <h3>{{ movie.title }}</h3>
+                        <p class="recommendation-reason">
+    ✨ Подобран по жанрам твоих любимых фильмов
+</p>
+                        <p>{{ movie.genres|replace('Adventure', 'Приключения')|replace('Animation', 'Анимация')|replace('Children', 'Детский')|replace('Comedy', 'Комедия')|replace('Fantasy', 'Фэнтези')|replace('Sci-Fi', 'Фантастика')|replace('Crime', 'Криминал')|replace('Mystery', 'Детектив')|replace('Romance', 'Мелодрама')|replace('Drama', 'Драма')|replace('Action', 'Боевик')|replace('Thriller', 'Триллер')|replace('Horror', 'Ужасы')|replace('War', 'Военный')|replace('Musical', 'Мюзикл')|replace('Western', 'Вестерн')|replace('Documentary', 'Документальный')|replace('IMAX', 'IMAX')|replace('|', ' · ') }}</p>
+                    </div>
+
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="recommendations-empty">
+            <h2>Пока нет рекомендаций</h2>
+            <p>Оцени несколько фильмов, чтобы мы могли подобрать похожие.</p>
+            <a href="{{ url_for('catalog') }}">Перейти в каталог</a>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

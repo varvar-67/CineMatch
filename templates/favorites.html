@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}Избранное — CineMatch{% endblock %}
+
+{% block content %}
+<section class="catalog-section">
+    <div class="section-heading">
+        <p class="profile-subtitle">ТВОЯ КОЛЛЕКЦИЯ</p>
+        <h1>Избранное ❤️</h1>
+        <p>Фильмы, которые ты сохранил</p>
+    </div>
+
+    {% if movies %}
+        <div class="movie-grid">
+            {% for movie in movies %}
+                <article class="movie-card">
+                    <a href="{{ url_for('movie', movie_id=movie.id) }}">
+                        <div class="movie-poster">
+                            {% if movie.poster %}
+                                <img src="{{ url_for('static', filename=movie.poster) }}" alt="{{ movie.title }}">
+                            {% else %}
+                                <div class="poster-placeholder">CINEMATCH</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="movie-info">
+                            <h3>{{ movie.title }}</h3>
+                            <p>{{ movie.genres }}</p>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Пока здесь пусто. Добавь фильмы в избранное из каталога!</p>
+        <a href="{{ url_for('catalog') }}" class="button">Перейти в каталог</a>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} — CineMatch{% endblock %}
+
+{% block content %}
+<section class="movie-detail">
+
+    <div class="movie-detail-poster">
+        {% if movie.poster %}
+            <img src="{{ url_for('static', filename=movie.poster) }}" alt="{{ movie.title }}">
+        {% else %}
+            <div class="poster-placeholder">CINEMATCH</div>
+        {% endif %}
+    </div>
+
+    <div class="movie-detail-info">
+        <p class="movie-detail-label">ИНФОРМАЦИЯ О ФИЛЬМЕ</p>
+
+        <h1>{{ movie.title }}</h1>
+
+        <p class="movie-detail-genres">{{ movie.genres }}</p>
+
+        {% if movie.description %}
+            <p class="movie-detail-description">{{ movie.description }}</p>
+        {% endif %}
+
+        <div class="movie-detail-actions">
+
+            <div class="movie-rating">
+                <h2>Твоя оценка</h2>
+
+                {% if current_user.is_authenticated %}
+                    <form method="POST" class="movie-rating-form">
+                        <select name="score" required>
+                            <option value="">Выбери оценку</option>
+                            {% for number in range(1, 6) %}
+                                <option value="{{ number }}"
+                                    {% if user_rating and user_rating.score == number %}selected{% endif %}>
+                                    {{ number }} / 5 ★
+                                </option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit" class="movie-action-button rating-button">
+                            Сохранить оценку
+                        </button>
+                    </form>
+
+                    <form method="POST" action="{{ url_for('toggle_favorite', movie_id=movie.id) }}">
+                        <button type="submit" class="movie-action-button favorite-button">
+                            {% if is_favorite %}
+                                ❤️ Удалить из избранного
+                            {% else %}
+                                ♡ Добавить в избранное
+                            {% endif %}
+                        </button>
+                    </form>
+                {% else %}
+                    <p>
+                        <a href="{{ url_for('login') }}">Войди в аккаунт</a>,
+                        чтобы оценивать фильмы и добавлять их в избранное.
+                    </p>
+                {% endif %}
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="movie-flash-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+        </div>
+
+        <a href="{{ url_for('catalog') }}" class="movie-back-link">
+            ← Вернуться в каталог
+        </a>
+    </div>
+
+</section>
+{% endblock %}
