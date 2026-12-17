@@ -743,3 +743,22 @@ body {
         padding: 40px 5%;
     }
 }
+/* Исправление цвета текста рекомендаций */
+
+.recommendations-section a {
+    color: #f5f5f7;
+    text-decoration: none;
+}
+
+.recommendations-section a:hover {
+    color: #a78bfa;
+}
+
+.recommendations-section .movie-card h3,
+.recommendations-section .movie-card p {
+    color: #f5f5f7;
+}
+
+.recommendations-section .recommendation-reason {
+    color: #a78bfa;
+}
